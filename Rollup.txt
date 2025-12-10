@@ -1,0 +1,106 @@
+Claude, act as a Senior Full-Stack Systems Architect.
+I need you to design and generate a complete starter project for a web-based equipment assignment system using Google Sheets as the backend.
+
+Project Summary
+
+I have two Google Spreadsheets:
+
+Employee Equipment
+
+Contains employee profiles and what equipment they currently hold.
+
+Equipment Rollup
+
+Contains total inventory of shirts, sweaters, jackets, windbreakers, guns, including quantities and sizes.
+
+I want one central web application that:
+
+Updates both spreadsheets automatically.
+
+Assigns equipment to employees.
+
+Tracks quantities and availability.
+
+Supports natural-language commands, such as:
+“Give Officer John Smith one large jacket and one firearm.”
+
+Automatically highlights employees in the Employee Equipment sheet when they possess a gun (conditional formatting).
+
+Displays an admin UI with fields:
+
+First Name
+
+Last Name
+
+Rank
+
+City
+
+Shirt Size
+
+Shirt Quantity
+
+Sweater/Jacket/Windbreaker/Gun fields
+
+Writes all updates to both spreadsheets reliably and idempotently.
+
+Technical Requirements
+
+Claude, generate:
+
+A full directory structure for the project.
+
+HTML/CSS/JS frontend for a clean browser UI.
+
+Google Apps Script backend that:
+
+Reads/writes the two spreadsheets
+
+Updates quantities
+
+Logs transactions
+
+Handles natural-language commands
+
+A natural-language extraction module, either:
+
+Regex parser (for a simple version), OR
+
+LLM-based JSON extractor (I will plug in my own API key)
+
+All required Google Sheet column schemas, including:
+
+Employee Equipment sheet
+
+Equipment Rollup sheet
+
+Optional Transactions Log sheet
+
+Formulas that automatically mark employee names red when they hold any gun.
+
+Security best-practices for protecting the Sheets.
+
+A complete description of the workflow from a technical and operational perspective.
+
+Output Format
+
+Deliver everything in:
+
+Architecture Overview
+
+Data Model Diagrams
+
+Google Sheets Schema
+
+Full Web UI code
+
+Full Apps Script backend code (functions separated cleanly)
+
+Natural-Language Parser design
+
+Deployment Steps
+
+How to extend the system later (scaling, dashboards, authentication)
+
+Do not give me a high-level explanation only — generate actual usable code and the complete project foundation.
+This is a professional deployment-ready starter kit.

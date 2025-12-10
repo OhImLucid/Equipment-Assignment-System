@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment Assignment System</title>
+    <style>
+        <?!= include('styles'); ?>
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Equipment Assignment System</h1>
+            <p class="subtitle">Manage employee equipment assignments and inventory</p>
+        </header>
+
+        <div class="content-grid">
+            <!-- Left Panel: Form-Based Assignment -->
+            <div class="panel">
+                <h2>Assign Equipment</h2>
+
+                <form id="assignmentForm">
+                    <!-- Employee Information -->
+                    <fieldset>
+                        <legend>Employee Information</legend>
+
+                        <div class="form-group">
+                            <label for="employeeSearch">Search Employee</label>
+                            <input type="text" id="employeeSearch" placeholder="Start typing name..." autocomplete="off">
+                            <div id="employeeDropdown" class="dropdown-menu"></div>
+                            <small class="help-text">Start typing to search existing employees, or enter new employee details below</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="firstName">First Name <span class="required">*</span></label>
+                            <input type="text" id="firstName" name="firstName" required placeholder="John">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName">Last Name <span class="required">*</span></label>
+                            <input type="text" id="lastName" name="lastName" required placeholder="Smith">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rank">Rank <span class="required">*</span></label>
+                            <select id="rank" name="rank" required>
+                                <option value="">Select Rank...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city">City <span class="required">*</span></label>
+                            <select id="city" name="city" required>
+                                <option value="">Select City...</option>
+                            </select>
+                        </div>
+                    </fieldset>
+
+                    <!-- Equipment Assignment -->
+                    <fieldset>
+                        <legend>Equipment Assignment</legend>
+
+                        <!-- Shirts -->
+                        <div class="equipment-row">
+                            <label>Shirts</label>
+                            <div class="equipment-controls">
+                                <select id="shirtSize" name="shirtSize">
+                                    <option value="">Size...</option>
+                                    <option value="14">14</option>
+                                    <option value="15">15</option>
+                                    <option value="16">16</option>
+                                    <option value="17">17</option>
+                                    <option value="18">18</option>
+                                    <option value="19">19</option>
+                                    <option value="20">20</option>
+                                </select>
+                                <input type="number" id="shirtQty" name="shirtQty" min="0" max="10" value="0" placeholder="Qty">
+                            </div>
+                        </div>
+
+                        <!-- Sweaters -->
+                        <div class="equipment-row">
+                            <label>Sweaters</label>
+                            <div class="equipment-controls">
+                                <select id="sweaterSize" name="sweaterSize">
+                                    <option value="">Size...</option>
+                                    <option value="XS">XS</option>
+                                    <option value="S">S</option>
+                                    <option value="M">M</option>
+                                    <option value="L">L</option>
+                                    <option value="XL">XL</option>
+                                    <option value="2XL">2XL</option>
+                                    <option value="3XL">3XL</option>
+                                </select>
+                                <input type="number" id="sweaterQty" name="sweaterQty" min="0" max="10" value="0" placeholder="Qty">
+                            </div>
+                        </div>
+
+                        <!-- Jackets -->
+                        <div class="equipment-row">
+                            <label>Jackets</label>
+                            <div class="equipment-controls">
+                                <select id="jacketSize" name="jacketSize">
+                                    <option value="">Size...</option>
+                                    <option value="XS">XS</option>
+                                    <option value="S">S</option>
+                                    <option value="M">M</option>
+                                    <option value="L">L</option>
+                                    <option value="XL">XL</option>
+                                    <option value="2XL">2XL</option>
+                                    <option value="3XL">3XL</option>
+                                </select>
+                                <input type="number" id="jacketQty" name="jacketQty" min="0" max="10" value="0" placeholder="Qty">
+                            </div>
+                        </div>
+
+                        <!-- Windbreakers -->
+                        <div class="equipment-row">
+                            <label>Windbreakers</label>
+                            <div class="equipment-controls">
+                                <select id="windbreakerSize" name="windbreakerSize">
+                                    <option value="">Size...</option>
+                                    <option value="XS">XS</option>
+                                    <option value="S">S</option>
+                                    <option value="M">M</option>
+                                    <option value="L">L</option>
+                                    <option value="XL">XL</option>
+                                    <option value="2XL">2XL</option>
+                                    <option value="3XL">3XL</option>
+                                </select>
+                                <input type="number" id="windbreakerQty" name="windbreakerQty" min="0" max="10" value="0" placeholder="Qty">
+                            </div>
+                        </div>
+
+                        <!-- Firearm -->
+                        <div class="equipment-row firearm-section">
+                            <label>
+                                <input type="checkbox" id="gunAssigned" name="gunAssigned">
+                                Assign Firearm
+                            </label>
+                        </div>
+
+                        <div class="form-group" id="serialNumberGroup" style="display: none;">
+                            <label for="gunSerial">Serial Number <span class="required">*</span></label>
+                            <input type="text" id="gunSerial" name="gunSerial" placeholder="SN123456">
+                            <small class="help-text">Required when assigning a firearm</small>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <span class="btn-text">Assign Equipment</span>
+                            <span class="spinner" style="display: none;"></span>
+                        </button>
+                        <button type="reset" class="btn btn-secondary">Clear Form</button>
+                    </div>
+                </form>
+
+                <div id="formMessage" class="message" style="display: none;"></div>
+            </div>
+
+            <!-- Right Panel: Natural Language Commands -->
+            <div class="panel">
+                <h2>Natural Language Commands</h2>
+                <p class="help-text">Type commands in plain English to assign equipment quickly.</p>
+
+                <div class="nl-examples">
+                    <strong>Examples:</strong>
+                    <ul>
+                        <li>"Give Officer John Smith one large jacket"</li>
+                        <li>"Assign Sergeant Jane Doe 2 medium shirts and 1 firearm"</li>
+                        <li>"Officer Mike Johnson needs XL windbreaker"</li>
+                    </ul>
+                </div>
+
+                <form id="nlCommandForm">
+                    <div class="form-group">
+                        <label for="nlCommand">Command</label>
+                        <textarea
+                            id="nlCommand"
+                            name="nlCommand"
+                            rows="4"
+                            placeholder="Give Officer John Smith one large jacket and one firearm..."
+                            required></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="nlSubmitBtn">
+                            <span class="btn-text">Execute Command</span>
+                            <span class="spinner" style="display: none;"></span>
+                        </button>
+                        <button type="reset" class="btn btn-secondary">Clear</button>
+                    </div>
+                </form>
+
+                <div id="nlMessage" class="message" style="display: none;"></div>
+
+                <!-- Parsed Command Preview -->
+                <div id="parsedPreview" class="parsed-preview" style="display: none;">
+                    <h3>Interpreted As:</h3>
+                    <pre id="parsedData"></pre>
+                    <button type="button" class="btn btn-secondary btn-small" onclick="hideParsedPreview()">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory Status Panel -->
+        <div class="panel inventory-panel">
+            <h2>Quick Inventory Status</h2>
+            <div id="inventoryStatus">
+                <p class="loading">Loading inventory data...</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-small" onclick="refreshInventory()">Refresh</button>
+        </div>
+
+        <footer>
+            <p>Equipment Assignment System v1.0 | Powered by Google Sheets</p>
+            <p class="footer-links">
+                <a href="https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID" target="_blank">View Employee Equipment</a> |
+                <a href="https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID" target="_blank">View Inventory</a> |
+                <a href="https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID" target="_blank">View Transaction Log</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        <?!= include('app'); ?>
+    </script>
+</body>
+</html>

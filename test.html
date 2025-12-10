@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Connection Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 4px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Equipment System - Connection Test</h1>
+
+    <div id="status">Testing connection...</div>
+
+    <button onclick="testBackend()">Test Backend Connection</button>
+    <button onclick="testEmployeeList()">Test Employee List</button>
+    <button onclick="testRanksAndCities()">Test Ranks & Cities</button>
+
+    <h3>Results:</h3>
+    <pre id="results"></pre>
+
+    <script>
+        function log(message, data) {
+            const results = document.getElementById('results');
+            results.textContent += message + '\n';
+            if (data) {
+                results.textContent += JSON.stringify(data, null, 2) + '\n\n';
+            }
+        }
+
+        function testBackend() {
+            document.getElementById('results').textContent = '';
+            log('Testing backend connection...');
+
+            google.script.run
+                .withSuccessHandler(function(result) {
+                    log('✓ Backend connected!', result);
+                    document.getElementById('status').innerHTML = '<div class="status success">Backend Connected!</div>';
+                })
+                .withFailureHandler(function(error) {
+                    log('✗ Backend connection failed:', error);
+                    document.getElementById('status').innerHTML = '<div class="status error">Connection Failed: ' + error.message + '</div>';
+                })
+                .testConnection();
+        }
+
+        function testEmployeeList() {
+            log('Loading employee list...');
+
+            google.script.run
+                .withSuccessHandler(function(employees) {
+                    log('✓ Loaded ' + employees.length + ' employees:', employees);
+                })
+                .withFailureHandler(function(error) {
+                    log('✗ Failed to load employees:', error);
+                })
+                .getEmployeeList();
+        }
+
+        function testRanksAndCities() {
+            log('Loading ranks...');
+            google.script.run
+                .withSuccessHandler(function(ranks) {
+                    log('✓ Ranks:', ranks);
+                })
+                .withFailureHandler(function(error) {
+                    log('✗ Failed to load ranks:', error);
+                })
+                .getUniqueRanks();
+
+            log('Loading cities...');
+            google.script.run
+                .withSuccessHandler(function(cities) {
+                    log('✓ Cities:', cities);
+                })
+                .withFailureHandler(function(error) {
+                    log('✗ Failed to load cities:', error);
+                })
+                .getUniqueCities();
+        }
+
+        // Auto-test on load
+        window.onload = function() {
+            testBackend();
+        };
+    </script>
+</body>
+</html>
